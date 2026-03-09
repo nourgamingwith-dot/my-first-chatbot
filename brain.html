@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            justify-content: space-around;
+        }
+        #div1{
+            width: 90%;
+            margin-left: 5%;
+            height: 720px;
+        }
+        #div2{
+            position: fixed;
+            width: 100%;
+        }
+        #div2 input{
+            width: 70%;
+            margin-left: 15%;
+            height: 40px;
+            border: 1.5px solid coral;
+            border-radius: 300000000000px;
+            background-color: whitesmoke;
+        }
+        #div2 button{
+            width: 50%;
+            margin-top: 33px;
+            margin-left: 25%;
+            margin-bottom: 33px;
+            border: none;
+            background-color: coral;
+            color: white;
+            border-radius: 10px;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div id="div1"></div>
+    <div id="div2">
+        <input id="inp" type="text" placeholder="write here..">
+        <button onclick="btn()">send</button>
+    </div>
+    <script>
+        async function btn(){
+            const inp = document.getElementById("inp").value;
+            const response = await fetch('/chat',{
+                method: 'POST',
+                headers:{
+                    'Content-Type':'application/json'
+                },
+                body: JSON.stringify({message:inp})
+            });
+            const data = await response.json();
+            const div1 = document.getElementById("div1");
+            div1.innerHTML = data.reply;
+        }
+    </script>
+</body>
+</html>
